@@ -1,1 +1,176 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b2b">
+<title>নাগরিক সহায়তা বাংলাদেশ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f2f6f8;color:#172b3a;line-height:1.7}
+header{background:#071b2b;color:white;padding:28px 16px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{margin:6px 0}
+nav{background:#10364c;padding:12px;text-align:center;position:sticky;top:0}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.container{max-width:1000px;margin:auto;padding:18px}
+.hero,.card{background:white;padding:22px;margin:18px 0;border-radius:14px;box-shadow:0 3px 15px #0000000c}
+.hero{text-align:center}
+h2{color:#08765b}
+.notice{background:#fff3d6;padding:14px;border-left:5px solid #e0a326;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.item{background:#f0f7f5;padding:14px;border-radius:10px}
+.item a{color:#08765b;font-weight:bold;text-decoration:none}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #ccd5dc;border-radius:8px;font-size:16px}
+button{background:#08765b;color:white;border:0;padding:13px 20px;border-radius:8px;font-size:16px;cursor:pointer}
+button:hover{background:#065440}
+footer{background:#071b2b;color:white;text-align:center;padding:24px;margin-top:30px}
+.small{font-size:13px;color:#62717c}
+</style>
+</head>
+<body>
+
+<header>
+<h1>নাগরিক সহায়তা বাংলাদেশ</h1>
+<p>সচেতনতা • তথ্য • নাগরিক সহযোগিতা</p>
+</header>
+
+<nav>
+<a href="#home">হোম</a>
+<a href="#emergency">জরুরি সেবা</a>
+<a href="#districts">জেলা</a>
+<a href="#message">নাগরিক বার্তা</a>
+<a href="#about">আমাদের সম্পর্কে</a>
+</nav>
+
+<main class="container">
+
+<section class="hero" id="home">
+<h2>স্বাগতম</h2>
+<p>নাগরিকদের প্রয়োজনীয় তথ্য, জরুরি যোগাযোগ এবং সচেতনতা বৃদ্ধির একটি স্বাধীন উদ্যোগ।</p>
+<div class="notice">
+<strong>গুরুত্বপূর্ণ ঘোষণা:</strong><br>
+এটি কোনো সরকারি ওয়েবসাইট নয়। কোনো সরকারি সংস্থা, সেনাবাহিনী বা পুলিশের সঙ্গে আমাদের আনুষ্ঠানিক সংযোগ নেই।
+</div>
+</section>
+
+<section class="card" id="emergency">
+<h2>জরুরি হেল্পলাইন</h2>
+<p>জরুরি প্রয়োজনে সংশ্লিষ্ট সরকারি সেবার সঙ্গে সরাসরি যোগাযোগ করুন।</p>
+<div class="grid">
+<div class="item"><strong>জাতীয় জরুরি সেবা</strong><br><a href="tel:999">৯৯৯</a></div>
+<div class="item"><strong>নারী ও শিশু সহায়তা</strong><br><a href="tel:109">১০৯</a></div>
+<div class="item"><strong>শিশু সহায়তা</strong><br><a href="tel:1098">১০৯৮</a></div>
+<div class="item"><strong>জাতীয় তথ্যসেবা</strong><br><a href="tel:333">৩৩৩</a></div>
+<div class="item"><strong>সরকারি আইনগত সহায়তা</strong><br><a href="tel:16430">১৬৪৩০</a></div>
+</div>
+<p class="small">নম্বর ও সেবার বর্তমান কার্যকারিতা ব্যবহারের আগে সরকারি উৎস থেকে যাচাই করুন।</p>
+</section>
+
+<section class="card" id="districts">
+<h2>বাংলাদেশের ৬৪ জেলা</h2>
+<div class="grid" id="districtList"></div>
+</section>
+
+<section class="card" id="message">
+<h2>নাগরিক বার্তার খসড়া তৈরি করুন</h2>
+<p>আপনার বক্তব্য লিখে একটি বার্তার খসড়া তৈরি করতে পারবেন।</p>
+
+<label>আপনার জেলা</label>
+<select id="district">
+<option value="">জেলা নির্বাচন করুন</option>
+</select>
+
+<label>বার্তার বিষয়</label>
+<select id="category">
+<option>সাধারণ অভিযোগ</option>
+<option>এলাকার সমস্যা</option>
+<option>জনসচেতনতা</option>
+<option>জরুরি সহায়তার তথ্য</option>
+<option>অন্যান্য</option>
+</select>
+
+<label>আপনার বক্তব্য</label>
+<textarea id="messageText" rows="5" placeholder="আপনার বক্তব্য লিখুন..."></textarea>
+
+<button onclick="makeDraft()">বার্তার খসড়া তৈরি করুন</button>
+<div id="result" class="item" style="display:none;margin-top:15px">
+<h3>আপনার বার্তা</h3>
+<p id="draft"></p>
+<button onclick="copyDraft()">কপি করুন</button>
+</div>
+<p class="small">সতর্কতা: এই ফর্ম কোনো তথ্য সার্ভারে পাঠায় বা সংরক্ষণ করে না। এটি শুধু আপনার ডিভাইসে খসড়া তৈরি করে। সংবেদনশীল ব্যক্তিগত তথ্য লিখবেন না।</p>
+</section>
+
+<section class="card" id="about">
+<h2>আমাদের সম্পর্কে</h2>
+<p>নাগরিক সহায়তা বাংলাদেশ একটি স্বাধীন নাগরিক সচেতনতামূলক উদ্যোগ। মানুষের প্রয়োজনীয় তথ্য সহজভাবে উপস্থাপন এবং সচেতনতা বৃদ্ধিই এর উদ্দেশ্য।</p>
+<p>আমরা কোনো সরকারি প্রতিষ্ঠান নই এবং কোনো অভিযোগ সরাসরি সরকারি কর্তৃপক্ষের কাছে পাঠানোর দাবি করি না।</p>
+</section>
+
+<section class="card">
+<h2>গোপনীয়তা</h2>
+<p>এই ওয়েবসাইটের বার্তার ফর্ম শুধু আপনার ব্রাউজারে খসড়া তৈরি করে। এখানে কোনো অ্যাকাউন্ট, পাসওয়ার্ড, জাতীয় পরিচয়পত্র নম্বর বা ব্যক্তিগত নথি জমা দেবেন না।</p>
+</section>
+
+</main>
+
+<footer>
+<strong>নাগরিক সহায়তা বাংলাদেশ</strong>
+<p>একটি স্বাধীন নাগরিক সচেতনতামূলক উদ্যোগ</p>
+<p class="small">© 2026 নাগরিক সহায়তা বাংলাদেশ</p>
+</footer>
+
+<script>
+const districts = [
+"ঢাকা","গাজীপুর","নারায়ণগঞ্জ","নরসিংদী","মুন্সিগঞ্জ","মানিকগঞ্জ","ময়মনসিংহ","জামালপুর","শেরপুর","নেত্রকোনা","টাঙ্গাইল","কিশোরগঞ্জ",
+"ফরিদপুর","গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী",
+"চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ব্রাহ্মণবাড়িয়া","চাঁদপুর","ফেনী","নোয়াখালী","লক্ষ্মীপুর","রাঙামাটি","খাগড়াছড়ি","বান্দরবান",
+"রাজশাহী","বগুড়া","জয়পুরহাট","নওগাঁ","নাটোর","চাঁপাইনবাবগঞ্জ","পাবনা","সিরাজগঞ্জ",
+"খুলনা","বাগেরহাট","সাতক্ষীরা","যশোর","নড়াইল","মাগুরা","ঝিনাইদহ","কুষ্টিয়া","চুয়াডাঙ্গা","মেহেরপুর",
+"বরিশাল","ভোলা","পটুয়াখালী","পিরোজপুর","বরগুনা","ঝালকাঠি",
+"সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ",
+"রংপুর","দিনাজপুর","কুড়িগ্রাম","গাইবান্ধা","লালমনিরহাট","নীলফামারী","পঞ্চগড়","ঠাকুরগাঁও"
+];
+
+const districtList = document.getElementById("districtList");
+const districtSelect = document.getElementById("district");
+
+districts.forEach(name => {
+  const div = document.createElement("div");
+  div.className = "item";
+  div.textContent = name;
+  districtList.appendChild(div);
+
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = name;
+  districtSelect.appendChild(option);
+});
+
+function makeDraft(){
+  const district = districtSelect.value;
+  const category = document.getElementById("category").value;
+  const message = document.getElementById("messageText").value.trim();
+
+  if(!district || !message){
+    alert("জেলা নির্বাচন করুন এবং বক্তব্য লিখুন।");
+    return;
+  }
+
+  document.getElementById("draft").textContent =
+    "জেলা: " + district + "\nবিষয়: " + category + "\nবক্তব্য: " + message;
+
+  document.getElementById("result").style.display = "block";
+}
+
+function copyDraft(){
+  const text = document.getElementById("draft").textContent;
+  navigator.clipboard.writeText(text)
+    .then(() => alert("বার্তা কপি হয়েছে।"))
+    .catch(() => alert("কপি করা যায়নি। বার্তাটি হাতে কপি করুন।"));
+}
+</script>
+</body>
+</html>
